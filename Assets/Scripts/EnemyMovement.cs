@@ -1,0 +1,49 @@
+using UnityEngine;
+
+public class EnemyMovement : MonoBehaviour
+{
+    public Transform pathParent;
+
+    public float speed = 1f;
+
+    private Transform[] _waypoints;
+    private int _currentWaypoint = 0;
+    private SpriteRenderer _spriteRenderer;
+
+    void Start(){
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+
+        //setting up array Path
+        _waypoints = new Transform[pathParent.childCount];
+        for (int i = 0; i < pathParent.childCount; i++)
+        {
+            _waypoints[i] = pathParent.GetChild(i);
+        }
+    }
+
+    void Update(){
+        //destroy enemy when it reaches last waypoint
+        if (_currentWaypoint >= _waypoints.Length){
+            Destroy(gameObject);
+            return;
+        }
+
+        //get current waypoint
+        Vector3 target = _waypoints[_currentWaypoint].position;
+        //get direction (for flipping sprites)
+        Vector3 direction = (target - transform.position).normalized;
+
+        //moves to current waypoint
+        transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+
+        //change facing direction based on x
+        if (direction.x > 0.01f)
+            _spriteRenderer.flipX = false;
+        else if (direction.x < -0.01f)
+            _spriteRenderer.flipX = true;
+
+        //continue to next waypoint
+        if (Vector3.Distance(transform.position, target) < 0.05f)
+            _currentWaypoint++;
+    }
+}

@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 6ea8b7afee4ec104499f2950a10f2159
+guid: eb7365e0ee3f6c3418638cabdfec7110
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 571745360846737319
-    second: pixil-layer-1_0
-  - first:
-      213: 5130815772381461547
-    second: pixil-layer-1_1
+      213: 4353517923836544660
+    second: pixil-layer-2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -116,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pixil-layer-1_0
+      name: pixil-layer-2_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 159
-        width: 61
-        height: 252
+        x: 13
+        y: 120
+        width: 854
+        height: 159
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -131,30 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7af4f3f506f3fe700800000000000000
-      internalID: 571745360846737319
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pixil-layer-1_1
-      rect:
-        serializedVersion: 2
-        x: 820
-        y: 143
-        width: 60
-        height: 268
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b2cb4c0c2c1543740800000000000000
-      internalID: 5130815772381461547
+      spriteID: 496c29d5c7dca6c30800000000000000
+      internalID: 4353517923836544660
       vertices: []
       indices: 
       edges: []
@@ -163,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -173,8 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pixil-layer-1_0: 571745360846737319
-      pixil-layer-1_1: 5130815772381461547
+      pixil-layer-2_0: 4353517923836544660
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
