@@ -4,7 +4,7 @@ public class EnemyMovement : MonoBehaviour
 {
     public Transform pathParent;
 
-    public float speed = 1f;
+    private Enemy _enemy;
 
     private Transform[] _waypoints;
     private int _currentWaypoint = 0;
@@ -12,6 +12,7 @@ public class EnemyMovement : MonoBehaviour
 
     void Start(){
         _spriteRenderer = GetComponent<SpriteRenderer>();
+        _enemy = GetComponent<Enemy>();
 
         //setting up array Path
         _waypoints = new Transform[pathParent.childCount];
@@ -29,12 +30,12 @@ public class EnemyMovement : MonoBehaviour
         }
 
         //get current waypoint
-        Vector3 target = _waypoints[_currentWaypoint].position;
+        Vector3 currentTarget = _waypoints[_currentWaypoint].position;
         //get direction (for flipping sprites)
-        Vector3 direction = (target - transform.position).normalized;
+        Vector3 direction = (currentTarget - transform.position).normalized;
 
         //moves to current waypoint
-        transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, currentTarget, _enemy.moveSpeed * Time.deltaTime);
 
         //change facing direction based on x
         if (direction.x > 0.01f)
@@ -43,7 +44,7 @@ public class EnemyMovement : MonoBehaviour
             _spriteRenderer.flipX = true;
 
         //continue to next waypoint
-        if (Vector3.Distance(transform.position, target) < 0.05f)
+        if (Vector3.Distance(transform.position, currentTarget) < 0.05f)
             _currentWaypoint++;
     }
 }
