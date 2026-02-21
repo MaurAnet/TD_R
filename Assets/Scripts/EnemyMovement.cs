@@ -25,7 +25,7 @@ public class EnemyMovement : MonoBehaviour
     void Update(){
         //destroy enemy when it reaches last waypoint
         if (_currentWaypoint >= _waypoints.Length){
-            Destroy(gameObject);
+            _enemy.ReachEnd();
             return;
         }
 
