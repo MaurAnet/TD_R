@@ -19,7 +19,7 @@ public class Tower : MonoBehaviour
         if (_cooldownTimer > 0f)
             return;
 
-        Enemy target = GetFirstEnemyInRange();
+        Enemy target = GetEnemyInRange();
         
         //
         if (target != null){
@@ -29,7 +29,7 @@ public class Tower : MonoBehaviour
         }
     }
 
-    private Enemy GetFirstEnemyInRange(){
+    private Enemy GetEnemyInRange(){
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
 
         foreach (Enemy enemy in enemies){

@@ -9,24 +9,28 @@ public class Enemy : MonoBehaviour
 
     public float moveSpeed => _moveSpeed;
 
+    private Base _base;
+
+
     void Start(){
+        _base = FindAnyObjectByType<Base>();
+
         _currentHealth = _maxHealth;
     }
 
-    public void TakeDamage(float amount){
-        //ensures that _currentHealth does not go into negatives (for future purpose)
-        if (_currentHealth < amount)
+    public void TakeDamage(float damageTaken){
+        //ensures that _currentHealth does not go into negatives for UI
+        if (_currentHealth < damageTaken)
             _currentHealth = 0f;
         else
-            _currentHealth -= amount;
+            _currentHealth -= damageTaken;
         if (_currentHealth <= 0f){
             Die();
         }
     }
 
-    //needs to connect w base dmg
     public void ReachEnd(){
-        //call baseDmg (-= _currentHealth)
+        _base.TakeDamage(_currentHealth);
         Destroy(gameObject);
     }
 
