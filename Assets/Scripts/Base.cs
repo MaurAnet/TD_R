@@ -15,12 +15,14 @@ public class Base : MonoBehaviour
     public void TakeDamage(float damageTaken){
         //Base health won't go into negatives for UI
         if (_currentHealth < damageTaken)
-            _currentHealth = 0f;
+        _currentHealth = 0f;
         else
-            _currentHealth -= damageTaken;
-            Debug.Log("Current HP: " + _currentHealth);
+        _currentHealth -= damageTaken;
+        
+        Debug.Log("Current HP: " + _currentHealth);
+        
         if (_currentHealth <= 0f){
-            Die();
+        Die();
         }
     }
 
