@@ -1,12 +1,19 @@
 using UnityEngine;
 
 //Represents the exit the player is defending
-
 public class Base : MonoBehaviour
 {
+    public static Base Instance { get; private set; }
+
     [SerializeField] private float _maxHealth = 100f;
 
     private float _currentHealth;
+
+    public float currentHealth => _currentHealth;
+
+    void Awake(){
+        Instance = this;
+    }
 
     void Start(){
         _currentHealth = _maxHealth;
@@ -16,11 +23,10 @@ public class Base : MonoBehaviour
         //Base health won't go into negatives for UI
         if (_currentHealth < damageTaken)
         _currentHealth = 0f;
+
         else
         _currentHealth -= damageTaken;
-        
-        Debug.Log("Current HP: " + _currentHealth);
-        
+
         if (_currentHealth <= 0f){
         Die();
         }

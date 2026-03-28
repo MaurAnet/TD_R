@@ -4,17 +4,13 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField] private float _maxHealth = 10f;
     [SerializeField] private float _moveSpeed = 1f;
+    [SerializeField] private int _coinReward = 50;
 
     private float _currentHealth;
 
     public float moveSpeed => _moveSpeed;
 
-    private Base _base;
-
-
     void Start(){
-        _base = FindAnyObjectByType<Base>();
-
         _currentHealth = _maxHealth;
     }
 
@@ -29,12 +25,15 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    //deal dmg to base, die
     public void ReachEnd(){
-        _base.TakeDamage(_currentHealth);
+        Base.Instance.TakeDamage(_currentHealth);
         Destroy(gameObject);
     }
 
+    //add coins, die
     private void Die(){
+        Coins.Instance.AddCoins(_coinReward);
         Destroy(gameObject);
     }
 }
