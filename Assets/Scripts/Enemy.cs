@@ -9,6 +9,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private int _coinReward = 50;
     [SerializeField] private Slider _healthBar;
     [SerializeField] private TMP_Text _healthText;
+    [SerializeField] public Transform targetPoint;
 
     private float _currentHealth;
 

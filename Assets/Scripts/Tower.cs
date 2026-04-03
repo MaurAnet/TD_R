@@ -2,33 +2,23 @@ using UnityEngine;
 
 public class Tower : MonoBehaviour
 {
-    [SerializeField] private float _range = 2.5f;
-    [SerializeField] private float _damage = 10;
-    [SerializeField] private float _cooldown = 1f;
+    [SerializeField] protected float _range = 2.5f;
+    [SerializeField] protected float _cooldown = 1f;
 
-    private float _cooldownTimer;
-    private SpriteRenderer _spriteRenderer;
+    protected float _cooldownTimer;
 
-    void Start(){
-        _spriteRenderer = GetComponent<SpriteRenderer>();
-    }
-
-    void Update(){
+    protected virtual void Update(){
         _cooldownTimer -= Time.deltaTime;
 
         if (_cooldownTimer > 0f)
             return;
 
-        Enemy target = GetEnemyInRange();
-        
-        //
-        if (target != null){
-            FaceTarget(target);
-            target.TakeDamage(_damage);
-            _cooldownTimer = _cooldown;
-        }
+        Act();
+
+        _cooldownTimer = _cooldown;
     }
 
+    /*
     private Enemy GetEnemyInRange(){
         Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
 
@@ -40,12 +30,18 @@ public class Tower : MonoBehaviour
         }
         return null;
     }
+    */
+    protected virtual void Act()
+    {
+        // overriden by children of tower
+    }
 
     private void OnDrawGizmosSelected(){
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, _range);
     }
 
+    /*
     private void FaceTarget(Enemy target){
         Vector3 direction = target.transform.position - transform.position;
         
@@ -54,4 +50,5 @@ public class Tower : MonoBehaviour
         else if (direction.x < -0.01f)
             _spriteRenderer.flipX = true;
     }
+    */
 }
