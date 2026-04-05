@@ -8,7 +8,6 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float _moveSpeed = 1f;
     [SerializeField] private int _coinReward = 50;
     [SerializeField] private Slider _healthBar;
-    [SerializeField] private TMP_Text _healthText;
     [SerializeField] private Transform _targetPoint;
 
     private float _pathProgress;
@@ -41,7 +40,6 @@ public class Enemy : MonoBehaviour
 
     private void HealthBarUpdate(){
         _healthBar.value = _currentHealth;
-        _healthText.text = ((int)_currentHealth) + " / " + _maxHealth;
     }
 
 
@@ -69,12 +67,14 @@ public class Enemy : MonoBehaviour
     //deal dmg to base, die - only when enemy reaches the exit
     public void ReachEnd(){
         Base.Instance.TakeDamage(_currentHealth);
+        WaveManager.Instance.EnemyFinished();
         Destroy(gameObject);
     }
 
     //add coins, die - only when enemy is defeated
     private void Die(){
         Coins.Instance.AddCoins(_coinReward);
+        WaveManager.Instance.EnemyFinished();
         Destroy(gameObject);
     }
 }

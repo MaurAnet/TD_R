@@ -8,12 +8,17 @@ public class Coins : MonoBehaviour
 
     public int coins => _coins;
 
+    void Start(){
+        UI.Instance.UpdateCoins(_coins);
+    }
+
     void Awake(){
         Instance = this;
     }
 
     public void AddCoins(int amount){
         _coins += amount;
+        UI.Instance.UpdateCoins(_coins);
     }
 
     public bool SpendCoins(int amount){
@@ -22,6 +27,7 @@ public class Coins : MonoBehaviour
             return false;
         }
         _coins -= amount;
+        UI.Instance.UpdateCoins(_coins);
         return true;
     }
 }

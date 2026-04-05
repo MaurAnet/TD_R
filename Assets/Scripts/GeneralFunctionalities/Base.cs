@@ -12,6 +12,10 @@ public class Base : MonoBehaviour
     public float currentHealth => _currentHealth;
     public float maxHealth => _maxHealth;
 
+    void Start(){
+        UI.Instance.UpdateBaseHealth(_currentHealth, _maxHealth);
+    }
+
     void Awake(){
         Instance = this;
         _currentHealth = _maxHealth;
@@ -20,18 +24,19 @@ public class Base : MonoBehaviour
     public void TakeDamage(float damageTaken){
         //Base health won't go into negatives for UI
         if (_currentHealth < damageTaken)
-        _currentHealth = 0f;
+            _currentHealth = 0f;
 
         else
-        _currentHealth -= damageTaken;
+            _currentHealth -= damageTaken;
+        
+        UI.Instance.UpdateBaseHealth(_currentHealth, _maxHealth);
 
         if (_currentHealth <= 0f){
-        Die();
+            Die();
         }
     }
 
     private void Die(){
-        Debug.Log("Base died");
-        //tbc
+        GameManager.Instance.GameOver();
     }
 }
