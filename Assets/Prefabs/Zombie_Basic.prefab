@@ -127,7 +127,7 @@ MonoBehaviour:
   _coinReward: 50
   _healthBar: {fileID: 4562054939625639206}
   _healthText: {fileID: 4919405922942204586}
-  targetPoint: {fileID: 4755133007955958484}
+  _targetPoint: {fileID: 4755133007955958484}
 --- !u!61 &8951705169092428351
 BoxCollider2D:
   m_ObjectHideFlags: 0

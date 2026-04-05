@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b82f007665aa6f2438c67820f038b752
+guid: dbad38bd6a7718e439f85b0a6385193a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6622898931575115414
-    second: Wizard_Icon_64x64_0
+      213: -1565717214100795403
+    second: Wizard_Icon_64x64 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Wizard_Icon_64x64_0
+      name: Wizard_Icon_64x64 1_0
       rect:
         serializedVersion: 2
         x: 15
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 69e49d71d7349eb50800000000000000
-      internalID: 6622898931575115414
+      spriteID: 5ffcec24d74754ae0800000000000000
+      internalID: -1565717214100795403
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Wizard_Icon_64x64_0: 6622898931575115414
+      Wizard_Icon_64x64 1_0: -1565717214100795403
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
