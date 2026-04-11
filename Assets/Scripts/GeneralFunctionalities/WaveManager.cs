@@ -24,6 +24,8 @@ public class WaveManager : MonoBehaviour
     private int _enemiesLeft;
     private int _currentWaveIndex;
 
+    public int currentWave => _currentWaveIndex;
+
     private void Awake(){
         Instance = this;
     }

@@ -10,15 +10,21 @@ public class Tower : MonoBehaviour
     [SerializeField] protected int _level = 1;
     [SerializeField] protected int _maxLevel = 5;
     [SerializeField] protected int _upgradeCost = 100;
-    [SerializeField] protected float _rangeUpgradePercent = 10f;
+    [SerializeField] protected float _rangeUpgradePercent = 5f;
     [SerializeField] protected float _upgradeCostMultiplier = 1.25f;
+
+    private TowerIconButton _iconButton;
 
     protected float _cooldownTimer;
 
-    public int Level => _level;
-    public int UpgradeCost => _upgradeCost;
+    public int level => _level;
+    public int upgradeCost => _upgradeCost;
     public bool IsMaxLevel => _level >= _maxLevel;
     public int buyCost => _buyCost;
+
+    //range buffs
+    protected float _rangeBuffMultiplier = 1f;
+    public float range => _range * _rangeBuffMultiplier;
 
     protected virtual void Update(){
         _cooldownTimer -= Time.deltaTime;
@@ -36,9 +42,8 @@ public class Tower : MonoBehaviour
         // overriden by children of tower
     }
 
-    private void OnDrawGizmosSelected(){
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, _range);
+    protected virtual void ApplyUpgrade(){
+        _range *= 1f + (_rangeUpgradePercent / 100f);
     }
 
     public virtual bool Upgrade(){
@@ -57,7 +62,51 @@ public class Tower : MonoBehaviour
         return true;
     }
 
-    protected virtual void ApplyUpgrade(){
-        _range *= 1f + (_rangeUpgradePercent / 100f);
+    public void ApplyRangeBuff(float percent){
+        _rangeBuffMultiplier = 1f + (percent / 100f);
+    }
+
+    public void ClearRangeBuff(){
+        _rangeBuffMultiplier = 1f;
+    }
+
+    public void SetIconButton(TowerIconButton iconButton){
+        _iconButton = iconButton;
+    }
+    private void OnMouseOver(){
+        if (Input.GetKeyDown(KeyCode.V)){
+            Sell();
+        }
+    }
+
+    private void Sell(){
+        Coins.Instance.AddCoins(_buyCost / 2);
+
+        if (_iconButton != null)
+            _iconButton.ShowIcon();
+
+        Destroy(gameObject);
+    }
+
+    private void OnMouseEnter(){
+        TowerUIManager.Instance.ShowTowerHoverUI(this);
+    }
+
+    private void OnMouseExit(){
+        TowerUIManager.Instance.HideTowerHoverUI();
+    }
+
+    public virtual string GetTowerInfoText(){
+        return
+            $"{gameObject.name}\n" +
+            $"Level: {_level}/{_maxLevel}\n" +
+            $"Range: {range:0.0}\n" +
+            $"Upgrade: {_upgradeCost} coins\n" +
+            $"Sell: {_buyCost / 2} coins";
+    }
+
+    private void OnDrawGizmosSelected(){
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, range);
     }
 }

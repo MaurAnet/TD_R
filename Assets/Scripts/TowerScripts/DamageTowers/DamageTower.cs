@@ -11,13 +11,17 @@ public class DamageTower : Tower
 {
     [SerializeField] protected float _damage = 50f;
     [SerializeField] protected float _damageUpgradePercent = 15f;
+    protected float _damageBuffMultiplier = 1f;
 
     [SerializeField] protected TargetingMode _targetingMode = TargetingMode.FirstInPath;
+    protected Animator _animator;
 
     protected SpriteRenderer _spriteRenderer;
+    
 
     protected virtual void Start(){
         _spriteRenderer = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
     }
 
     protected Enemy GetEnemy(){
@@ -31,7 +35,7 @@ public class DamageTower : Tower
                 enemy.transform.position
             );
 
-            if (distanceToEnemy > _range)
+            if (distanceToEnemy > range)
                 continue;
 
             if (bestTarget == null){
@@ -46,29 +50,26 @@ public class DamageTower : Tower
         return bestTarget;
     }
 
-    private bool IsBetterTarget(Enemy Enemy, Enemy currentBestEnemy)
-    {
-        switch (_targetingMode)
-        {
+    private bool IsBetterTarget(Enemy enemy, Enemy currentBestEnemy){
+        switch (_targetingMode){
             case TargetingMode.FirstInPath:
-                return Enemy.pathProgress > currentBestEnemy.pathProgress;
+                return enemy.pathProgress > currentBestEnemy.pathProgress;
 
             case TargetingMode.LastInPath:
-                return Enemy.pathProgress < currentBestEnemy.pathProgress;
+                return enemy.pathProgress < currentBestEnemy.pathProgress;
 
             case TargetingMode.Strongest:
-                return Enemy.currentHealth > currentBestEnemy.currentHealth;
+                return enemy.currentHealth > currentBestEnemy.currentHealth;
 
             case TargetingMode.Closest:
-                return IsCloser(Enemy, currentBestEnemy);
+                return IsCloser(enemy, currentBestEnemy);
 
             default:
                 return false;
         }
     }
 
-    private bool IsCloser(Enemy Enemy, Enemy currentBestEnemy)
-    {
+    private bool IsCloser(Enemy Enemy, Enemy currentBestEnemy){
         float newDistance = Vector2.Distance(transform.position, Enemy.transform.position);
         float currentBestDistance = Vector2.Distance(transform.position, currentBestEnemy.transform.position);
 
@@ -84,10 +85,32 @@ public class DamageTower : Tower
             _spriteRenderer.flipX = true;
     }
 
+    public void ApplyDamageBuff(float percent){
+        _damageBuffMultiplier = 1f + (percent / 100f);
+    }
+
+    public void ClearDamageBuff(){
+        _damageBuffMultiplier = 1f;
+    }
+
+    protected float FinalDamage(){
+        return _damage * _damageBuffMultiplier;
+    }
+
     protected override void ApplyUpgrade(){
         base.ApplyUpgrade();
 
         _damage *= 1f + (_damageUpgradePercent / 100f);
     }
-    
+
+    public override string GetTowerInfoText(){
+        return
+            base.GetTowerInfoText() + "\n" +
+            $"Damage: {FinalDamage():0}";
+    }
+
+    protected void PlayAttackAnimation(){
+        if (_animator != null)
+            _animator.SetTrigger("Attack");
+    } 
 }

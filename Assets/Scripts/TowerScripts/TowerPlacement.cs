@@ -12,6 +12,9 @@ public class TowerPlacement : MonoBehaviour
 
     private TowerIconButton currentIconButton;
 
+    //for TowerUIManager
+    public bool IsPlacingTower => previewTower != null;
+
     void Update(){
         if (previewTower == null)
             return;
@@ -41,7 +44,10 @@ public class TowerPlacement : MonoBehaviour
             if (!Coins.Instance.SpendCoins(towerScript.buyCost))
                 return;
 
-            Instantiate(towerPrefab, mousePosition, Quaternion.identity);
+            GameObject placedTower = Instantiate(towerPrefab, mousePosition, Quaternion.identity);
+
+            Tower placedTowerScript = placedTower.GetComponent<Tower>();
+            placedTowerScript.SetIconButton(currentIconButton);
 
             if (currentIconButton != null){
                 currentIconButton.HideIcon();
@@ -88,5 +94,5 @@ public class TowerPlacement : MonoBehaviour
 
         towerPrefab = null;
         currentIconButton = null;
-}
+    }
 }

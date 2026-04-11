@@ -122,9 +122,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ed59590999ad14d9aeaa83c83f58c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  _maxHealth: 250
-  _moveSpeed: 1
-  _coinReward: 50
+  _maxHealth: 80
+  _moveSpeed: 1.2
+  _coinReward: 15
   _healthBar: {fileID: 4562054939625639206}
   _targetPoint: {fileID: 4755133007955958484}
 --- !u!61 &8951705169092428351

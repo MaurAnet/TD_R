@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8356939328743975130}
   - component: {fileID: 370902219871465115}
-  - component: {fileID: 2887728391090681867}
+  - component: {fileID: 5143058216380771917}
   m_Layer: 0
   m_Name: Sorcerer_Projectile 1
   m_TagString: Untagged
@@ -92,7 +92,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &2887728391090681867
+--- !u!114 &5143058216380771917
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -101,7 +101,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 7034874049443174876}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1fb425fec7c3d34499dc9914e10bf23, type: 3}
+  m_Script: {fileID: 11500000, guid: 5cbf32894b4c3db46a499af1ecb500e1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projectile
-  speed: 10
+  m_EditorClassIdentifier: Assembly-CSharp::AoEProjectile
+  _speed: 8
+  _explosionRange: 1.5

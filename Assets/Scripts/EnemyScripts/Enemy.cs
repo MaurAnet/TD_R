@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
 public class Enemy : MonoBehaviour
 {
@@ -17,6 +18,14 @@ public class Enemy : MonoBehaviour
     public float currentHealth => _currentHealth;
     public Transform targetPoint => _targetPoint;
     public float pathProgress => _pathProgress;
+
+    //Effect variables
+    //Poison
+    private Coroutine _poisonCoroutine;
+    private float _currentPoisonDPS;
+    //Root
+    private bool _isRooted;
+    public bool IsRooted => _isRooted;
 
     void Start(){
         _currentHealth = _maxHealth;
@@ -57,6 +66,55 @@ public class Enemy : MonoBehaviour
             Die();
         }
     }
+
+    //Poison
+    public void ApplyPoison(float duration, float damagePerSecond){
+        //makes sure only stronger poison is active
+        if (damagePerSecond < _currentPoisonDPS)
+            return;
+
+        //stops current if there's one and replaces poison if the new poison is stronger
+        if (_poisonCoroutine != null)
+            StopCoroutine(_poisonCoroutine);
+
+        _currentPoisonDPS = damagePerSecond;
+        _poisonCoroutine = StartCoroutine(Poison(duration, damagePerSecond));
+    }
+    private IEnumerator Poison(float duration, float damagePerSecond){
+        float timer = 0f;
+
+        while (timer < duration){
+            TakeDamage(damagePerSecond);
+
+            yield return new WaitForSeconds(1f);
+
+            timer += 1f;
+        }
+        _poisonCoroutine = null;
+    }
+
+    //Root
+    public void ApplyRoot(float duration){
+        if (_isRooted)
+            return;
+
+        StartCoroutine(Root(duration));
+    }
+    private IEnumerator Root(float duration){
+        _isRooted = true;
+
+        yield return new WaitForSeconds(duration);
+
+        _isRooted = false;
+    }
+    //Knockback
+    public void Knockback(float distance){
+        transform.position -= transform.right * distance;
+    }
+
+
+
+
     //tracking for tower targeting - first/last enemy on path
     public void AddProgress(float amount){
         _pathProgress += amount;

@@ -15,6 +15,11 @@ public class Curtains : MonoBehaviour
     [SerializeField] private float _moveSpeed = 800f;
 
     private void Start(){
+        StartCoroutine(StartDelay());
+    }
+
+    IEnumerator StartDelay(){
+        yield return new WaitForSecondsRealtime(1f);
         StartCoroutine(OpenAtSceneStart());
     }
 
