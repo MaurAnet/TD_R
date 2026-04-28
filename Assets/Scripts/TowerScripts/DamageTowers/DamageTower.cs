@@ -20,6 +20,7 @@ public class DamageTower : Tower
     
 
     protected virtual void Start(){
+
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
     }
@@ -103,10 +104,16 @@ public class DamageTower : Tower
         _damage *= 1f + (_damageUpgradePercent / 100f);
     }
 
+    public void CycleTargetingMode(){
+        int next = ((int)_targetingMode + 1) % System.Enum.GetValues(typeof(TargetingMode)).Length;
+        _targetingMode = (TargetingMode)next;
+    }
+
     public override string GetTowerInfoText(){
         return
             base.GetTowerInfoText() + "\n" +
-            $"Damage: {FinalDamage():0}";
+            $"Damage: {FinalDamage():0}\n" +
+            $"Target: {_targetingMode}";
     }
 
     protected void PlayAttackAnimation(){

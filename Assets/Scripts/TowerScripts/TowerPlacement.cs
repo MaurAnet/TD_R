@@ -41,8 +41,10 @@ public class TowerPlacement : MonoBehaviour
         if (Input.GetMouseButtonDown(0) && canPlaceTower){
             Tower towerScript = towerPrefab.GetComponent<Tower>();
 
-            if (!Coins.Instance.SpendCoins(towerScript.buyCost))
+            if (!Coins.Instance.SpendCoins(towerScript.buyCost)){
+                TowerUIManager.Instance.ShowWarning("You don't have enough coins!");
                 return;
+            }
 
             GameObject placedTower = Instantiate(towerPrefab, mousePosition, Quaternion.identity);
 
@@ -61,6 +63,7 @@ public class TowerPlacement : MonoBehaviour
     }
 
     public void StartPlacingTower(GameObject selectedTowerPrefab, TowerIconButton iconButton){
+        TowerUIManager.Instance.ShowPlacingText();
         towerPrefab = selectedTowerPrefab;
         currentIconButton = iconButton;
 
@@ -87,6 +90,7 @@ public class TowerPlacement : MonoBehaviour
         }
     }
     private void CancelPlacement(){
+        TowerUIManager.Instance.HidePlacingText();
         if (previewTower != null){
             Destroy(previewTower);
             previewTower = null;

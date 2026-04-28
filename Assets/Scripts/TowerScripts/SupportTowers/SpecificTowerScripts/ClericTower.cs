@@ -8,9 +8,6 @@ public class ClericTower : Tower
         DamageTower[] towers = FindObjectsByType<DamageTower>(FindObjectsSortMode.None);
 
         foreach (DamageTower tower in towers){
-            if (tower == this)
-                continue;
-
             float distance = Vector2.Distance(transform.position, tower.transform.position);
 
             if (distance <= range)

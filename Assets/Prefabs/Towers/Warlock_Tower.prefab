@@ -114,6 +114,8 @@ MonoBehaviour:
   _upgradeCost: 140
   _rangeUpgradePercent: 5
   _upgradeCostMultiplier: 1.25
+  _description: Applies poison to all enemies in range
+  _rangeCircle: {fileID: 0}
   _damage: 50
   _damageUpgradePercent: 15
   _targetingMode: 1

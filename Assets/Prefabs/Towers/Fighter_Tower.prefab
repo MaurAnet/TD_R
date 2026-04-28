@@ -114,6 +114,7 @@ MonoBehaviour:
   _upgradeCost: 140
   _rangeUpgradePercent: 5
   _upgradeCostMultiplier: 1.25
+  _description: Deals close-range AoE damage
   _damage: 18
   _damageUpgradePercent: 5
   _targetingMode: 1

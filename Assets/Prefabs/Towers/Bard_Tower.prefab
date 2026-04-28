@@ -114,6 +114,8 @@ MonoBehaviour:
   _upgradeCost: 100
   _rangeUpgradePercent: 5
   _upgradeCostMultiplier: 1.25
+  _description: Generates coins each wave
+  _rangeCircle: {fileID: 0}
   _coinsPerWave: 30
 --- !u!95 &-8528439890950176571
 Animator:

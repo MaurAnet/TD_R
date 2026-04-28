@@ -13,6 +13,10 @@ public class Tower : MonoBehaviour
     [SerializeField] protected float _rangeUpgradePercent = 5f;
     [SerializeField] protected float _upgradeCostMultiplier = 1.25f;
 
+    [SerializeField] private string _description;
+
+    public string Description => _description;
+
     private TowerIconButton _iconButton;
 
     protected float _cooldownTimer;
@@ -73,9 +77,21 @@ public class Tower : MonoBehaviour
     public void SetIconButton(TowerIconButton iconButton){
         _iconButton = iconButton;
     }
+
     private void OnMouseOver(){
+        if (Input.GetKeyDown(KeyCode.U)){
+        Upgrade();
+        TowerUIManager.Instance.ShowTowerHoverUI(this);
+        }
+
         if (Input.GetKeyDown(KeyCode.V)){
             Sell();
+        }
+        if (Input.GetKeyDown(KeyCode.T)){
+            if (this is DamageTower damageTower){
+                damageTower.CycleTargetingMode();
+                TowerUIManager.Instance.ShowTowerHoverUI(this);
+            }
         }
     }
 
@@ -97,8 +113,11 @@ public class Tower : MonoBehaviour
     }
 
     public virtual string GetTowerInfoText(){
+        string cleanName = gameObject.name.Replace("(Clone)", "");
+
         return
-            $"{gameObject.name}\n" +
+            $"{cleanName}\n" +
+            $"{_description}\n\n" +
             $"Level: {_level}/{_maxLevel}\n" +
             $"Range: {range:0.0}\n" +
             $"Upgrade: {_upgradeCost} coins\n" +

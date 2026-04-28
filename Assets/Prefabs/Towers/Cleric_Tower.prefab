@@ -114,6 +114,7 @@ MonoBehaviour:
   _upgradeCost: 170
   _rangeUpgradePercent: 5
   _upgradeCostMultiplier: 1.25
+  _description: Boosts damage of nearby towers
   _damageBuffPercent: 20
 --- !u!95 &6830533043237938811
 Animator:

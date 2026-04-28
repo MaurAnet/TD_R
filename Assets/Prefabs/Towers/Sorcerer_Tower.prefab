@@ -115,6 +115,8 @@ MonoBehaviour:
   _upgradeCost: 100
   _rangeUpgradePercent: 5
   _upgradeCostMultiplier: 1.25
+  _description: Fires projectiles that deal AOE damage
+  _rangeCircle: {fileID: 0}
   _damage: 22
   _damageUpgradePercent: 5
   _targetingMode: 1
